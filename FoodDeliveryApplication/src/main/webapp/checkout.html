@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="checkout.css" />
+  </head>
+  <body>
+    <div class="checkout-container">
+      <h2>Checkout</h2>
+
+      <form>
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" required />
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter phone number" required />
+
+        <label>Address</label>
+        <textarea placeholder="Enter delivery address" required></textarea>
+
+        <label>Payment Method</label>
+        <select required>
+          <option value="" disabled selected>Select Payment Method</option>
+          <option value="upi">UPI</option>
+          <option value="card">Card</option>
+          <option value="cod">Cash on Delivery</option>
+        </select>
+
+        <button class="place-order-btn">Place Order</button>
+      </form>
+    </div>
+  </body>
+</html>

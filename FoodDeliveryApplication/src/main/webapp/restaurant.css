@@ -1,0 +1,180 @@
+body {
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  font-family: Arial, sans-serif;
+
+  background: #fafafa;
+}
+
+/* ====== Page Header ====== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: #f8f9fa;
+  border-bottom: 2px solid #e1e1e1;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.page-header .title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Auth Links Container */
+.auth-links {
+  display: flex;
+  gap: 15px;
+}
+
+/* Individual Link */
+.auth-link {
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 15px;
+  color: #fff;
+  transition: 0.25s ease;
+}
+
+.auth-link {
+  text-decoration: none;
+  color: #ff6600;
+  font-weight: bold;
+  padding: 8px 15px;
+  border: 1px solid #ff6600;
+  border-radius: 6px;
+  margin-left: 12px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.auth-link:hover {
+  background-color: #ff6600;
+  color: white;
+  box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4);
+}
+
+.container {
+  width: 90%;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  /* CSS Grid rule that controls how many columns your layout will have and how wide each column will be. */
+
+  gap: 25px;
+}
+
+.card {
+  background: white;
+
+  border-radius: 12px;
+
+  padding: 15px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  /* 0 → horizontal offset (no left–right movement)
+
+
+
+4px → vertical offset (shadow is dropped 4px down)
+
+
+
+10px → blur radius (how soft/large the shadow looks)
+
+
+
+rgba(0,0,0,0.1) → color of the shadow
+
+
+
+black (0,0,0)
+
+
+
+with 10% opacity (0.1 → very light) */
+
+  transition: 0.3s;
+
+  /* “Whenever anything changes (like hover shadow or scale), animate that change smoothly over 0.3 seconds.” */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.rating {
+  background: green;
+
+  color: black;
+
+  padding: 2px 7px;
+
+  border-radius: 6px;
+
+  font-weight: bold;
+
+  font-size: 16px;
+
+  display: inline-block;
+}
+
+.card img {
+  width: 100%;
+
+  height: 230px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+}
+
+.card h2 {
+  margin: 10px 0 5px;
+
+  font-size: 22px;
+
+  color: #444;
+}
+
+.card p {
+  color: #666;
+}
+
+.details {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin: 8px 0;
+
+  font-size: 14px;
+
+  color: #444;
+}
+
+.address {
+  font-size: 13px;
+
+  color: #888;
+}

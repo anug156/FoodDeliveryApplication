@@ -1,0 +1,286 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<link rel="stylesheet" href="cart.css" />
+</head>
+<body>
+<%@ page import="java.util.*,com.anu.model.Cart,com.anu.model.CartItem"%>
+
+<h1 class="title">Your Cart</h1>
+
+<%
+     Cart cart = (Cart) session.getAttribute("cart");
+
+ ✔ Reads cart object stored in session
+✔ This is the Cart created in your servlet  
+
+    if (cart == null || cart.getItems().isEmpty()) {
+    	
+    	✔ Means:
+
+    		No cart? OR
+
+    		Cart exists but has no items?
+
+    		Then show:  
+%>
+	<h3>Your cart is empty</h3>
+
+<% 
+    }
+    else {
+    	
+      float grandTotal = 0;
+      
+      ✔ This variable will store total bill amount
+%>
+       <div class="cart-container">
+ ✔ A wrapper for all cart items (used for CSS layout)
+<%
+       for (CartItem item : cart.getItems().values()) {   
+       grandTotal += item.getTotal();
+       
+       ✔ cart.getItems() returns a HashMap<id, CartItem>
+       ✔ .values() gives all CartItem objects
+       ✔ Loop runs once for each item in cart
+       ✔ Each iteration adds that item's total price to grandTotal
+%>
+
+      <div class="cart-item">
+      ✔ Wrapper for one product in the cart
+          <div class="item-details">
+			 <h3><%= item.getName() %></h3>
+			 <p>₹<%= item.getPrice() %></p>
+		  </div>
+    ✔ Printed dynamically from CartItem
+    ✔ Shows item name & price
+
+		<!-- Quantity Update -->
+
+			<form action="cart" method="post" class="quantity-box">
+			✔ When you click + or −, this form sends data to
+             ➡️ CartServlet using POST
+             
+				<input type="hidden" name="action" value="update"> 
+				<input type="hidden" name="restaurantId"value="<%=item.getRestaurantId()%>"> 
+				<input type="hidden" name="id" value="<%=item.getId()%>">
+
+               ✔ action=update → servlet knows this is update
+               ✔ restaurantId → used to maintain same restaurant cart
+               ✔ id → the menu item ID
+               
+				<button type="submit" name="qty"  class="qty-btn"
+					value="<%=item.getQuantity() - 1%>" 
+					<%=item.getQuantity() == 1 ? "disabled" : ""%>>-</button>
+                ✔ Submits a new quantity
+                ✔ If quantity becomes 0 → disable minus button
+				✔ Prevents 0 or negative values
+				
+				<span><%=item.getQuantity()%></span>
+                  ✔ Just shows quantity
+				  ✔ Not editable
+				  
+				<button type="submit" name="qty" class="qty-btn"
+					value="<%=item.getQuantity() + 1%>">+</button>
+					
+					✔ Clicking "+" increases quantity
+					✔ Sends new quantity to servlet
+			</form>
+
+
+
+
+			<!-- Remove -->
+
+			<form action="cart" method="post">
+				<input type="hidden" name="action" value="remove"> 
+				
+				<input type="hidden" name="restaurantId" value="<%= item.getRestaurantId() %>">
+				<input type="hidden" name="id" value="<%= item.getId() %>">
+				<button type="submit" class="btn remove-btn">Remove</button>
+			</form>
+
+	</div>
+
+<%
+     } //end of for loop
+%>
+
+ </div>
+
+	<!-- Grand Total -->
+	<p class="grand-total">
+		Grand Total: ₹
+		<%= grandTotal %></p>
+
+<%
+    } //end of else
+%>
+
+</body>
+</html>                                                                                                                                                                                                                           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CartServlet
+
+
+
+
+package com.anu.Servlet;
+
+
+import java.io.IOException;
+import java.util.ArrayList;
+
+import com.anu.model.Cart;
+import com.anu.model.CartItem;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+@WebServlet("/cart")
+public class CartServlet extends HttpServlet { 
+   
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	        throws ServletException, IOException {
+
+	    HttpSession session = request.getSession();
+
+	    Cart cart = (Cart) session.getAttribute("cart");
+	    
+//	    ✔ Reads cart object stored earlier
+//	    ✔ If this is first time → cart = null
+
+	    Integer oldRestaurantId = (Integer) session.getAttribute("oldRestaurantId");
+	    
+//	    ✔ You store restaurantId in session
+//	    ✔ Helps ensure one cart for one restaurant only
+	    
+	    int newRestaurantId = Integer.parseInt(request.getParameter("restaurantId"));
+
+//	    ✔ Coming from hidden input in cart.jsp
+//	    ✔ Example:  <input type="hidden" name="restaurantId" value="103">
+	    
+    
+	    // Create cart only when needed
+	    
+	    if (cart == null || oldRestaurantId != newRestaurantId) {
+	        
+//		    Meaning:
+//	    	✔ Case 1: First time user → cart = null
+//
+//	    	Create fresh cart
+
+//
+//	    	✔ Case 2: User switches restaurant
+//
+//	    	Example:
+//
+//	    	Old restaurant = 102
+//
+//	    	New restaurant = 105
+	    	
+	    	cart = new Cart();
+	    	
+//	    	→ CLEAR old cart
+//	    	→ Create fresh cart
+	    	
+	        session.setAttribute("cart", cart);
+//	    	→ Save new restaurant ID
+	        
+	        session.setAttribute("oldRestaurantId", newRestaurantId);
+	    }
+
+
+
+	    
+	    
+	    String action = request.getParameter("action");
+	    
+//	    ✔ action decides what operation to perform
+//	    ✔ It comes from hidden input:
+//
+//	    For add → "add"
+//	    For update → "update"
+//	    For remove → "remove"
+
+	    if ("add".equals(action)) {
+	        addItemTocart(request, cart);
+	    }
+	    else if ("update".equals(action)) {
+	        updateItemIncart(request, cart);
+	    }
+	    else if ("remove".equals(action)) {
+	        deleteItemFromcart(request, cart);
+	    }
+
+	    response.sendRedirect("cart.jsp");
+	}
+
+//	✔ Based on which button clicked in JSP
+//	✔ It calls appropriate method
+     
+
+	private void addItemTocart(HttpServletRequest request, Cart cart) {
+
+		int id = Integer.parseInt(request.getParameter("id"));
+		String name = request.getParameter("name");
+		float price = Float.parseFloat(request.getParameter("price"));
+		int qty = Integer.parseInt(request.getParameter("qty"));
+		int restaurantId = Integer.parseInt(request.getParameter("restaurantId"));
+
+
+		CartItem newItem = new CartItem(id, name, price, qty, restaurantId);
+
+		cart.addItem(newItem);
+
+	}
+	
+//	✔ Reads all item information passed from menu.jsp
+//	✔ qty usually is 1
+//	✔ Creates a new CartItem:CartItem newItem = new CartItem(id, name, price, qty, restaurantId);
+//	✔ If item already exists → quantity increases
+//	✔ Otherwise → item is added
+
+	private void updateItemIncart(HttpServletRequest request, Cart cart) {
+
+		int id = Integer.parseInt(request.getParameter("id"));
+		int qty = Integer.parseInt(request.getParameter("qty"));
+
+		cart.updateItem(id, qty);
+
+	}
+
+//	updateItemIncart() — when + or – clicked
+//	✔ Reads item id
+//	✔ Reads new quantity from JSP hidden input
+//	✔ Updates quantity in cart
+
+	private void deleteItemFromcart(HttpServletRequest request, Cart cart) {
+
+		int id = Integer.parseInt(request.getParameter("id"));
+
+		cart.removeItem(id);
+	}
+	
+}	

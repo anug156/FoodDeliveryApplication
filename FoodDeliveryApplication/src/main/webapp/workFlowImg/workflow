@@ -1,0 +1,42 @@
+[restaurants.jsp]
+        │
+        ▼
+Select restaurant (id=103)
+        │
+        ▼
+-------------------------------
+        MenuServlet
+- Read restaurantId
+- Load menu list
+- forward to menu.jsp
+-------------------------------
+        │
+        ▼
+     [menu.jsp]
+  - Show menu items
+  - User clicks Add
+        │  POST
+        ▼
+-------------------------------
+        CartServlet
+- Read action = add
+- Check restaurantId
+- Create or use cart
+- Add item to Cart object
+- Store in session
+- redirect to cart.jsp
+-------------------------------
+        │
+        ▼
+     [cart.jsp]
+  - Read cart from session
+  - Display items
+  - User clicks + / -
+        │  POST
+        ▼
+-------------------------------
+        CartServlet
+- action = update
+- update quantity
+- redirect to cart.jsp
+-------------------------------
